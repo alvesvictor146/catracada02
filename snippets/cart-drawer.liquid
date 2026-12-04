@@ -1,7 +1,12 @@
 {%- comment -%}
   Snippet: cart-drawer.liquid
-  Gaveta lateral de carrinho integrada à Shopify Ajax Cart API e ao Checkout Nativo (/checkout)
+  Gaveta lateral de carrinho integrada à Shopify Ajax Cart API e ao Checkout (/cart / /checkout)
 {%- endcomment -%}
+{%- liquid
+  assign pix_discount = settings.pix_discount_percentage | default: 10
+  assign pix_multiplier = 100 | minus: pix_discount
+  assign installments_count = settings.installments_max | default: 3
+-%}
 
 <div class="cart-drawer-backdrop" data-cart-backdrop></div>
 
@@ -21,10 +26,13 @@
       {%- for item in cart.items -%}
         <div class="cart-item" data-line-key="{{ item.key }}">
           {%- if item.image -%}
-            <img class="cart-item__img" src="{{ item.image | image_url: width: 140 }}" alt="{{ item.title | escape }}" loading="lazy">
+            <img class="cart-item__img" src="{{ item.image | image_url: width: 140 }}" alt="{{ item.title | escape }}" width="70" height="70" loading="lazy">
           {%- endif -%}
           <div>
             <div class="cart-item__title">{{ item.product.title }}</div>
+            {%- unless item.product.has_only_default_variant -%}
+              <div style="font-size:0.78rem; color:var(--color-text-secondary);">{{ item.variant.title }}</div>
+            {%- endunless -%}
             <div class="cart-item__price">{{ item.final_line_price | money }}</div>
             <div class="cart-item__qty">
               <button type="button" class="cart-qty-btn" onclick="updateCartItemQty('{{ item.key }}', {{ item.quantity | minus: 1 }})">-</button>
@@ -48,9 +56,9 @@
       <span data-cart-subtotal>{{ cart.total_price | default: 0 | money }}</span>
     </div>
     <p class="cart-drawer__pix-hint">
-      No PIX (10% OFF): <strong style="color: var(--color-accent-red);" data-cart-pix-total>{{ cart.total_price | default: 0 | times: 90 | divided_by: 100 | money }}</strong> ou em até 3x sem juros.
+      No PIX ({{ pix_discount }}% OFF): <strong style="color: var(--color-accent-red);" data-cart-pix-total data-pix-discount="{{ pix_discount }}">{{ cart.total_price | default: 0 | times: pix_multiplier | divided_by: 100 | money }}</strong> ou em até {{ installments_count }}x sem juros.
     </p>
-    <a href="{{ routes.checkout_url | default: '/checkout' }}" class="btn btn--primary btn--full">
+    <a href="{{ routes.cart_url | default: '/cart' }}" class="btn btn--primary btn--full btn-checkout">
       {{ 'sections.cart.checkout' | t }}
     </a>
   </div>

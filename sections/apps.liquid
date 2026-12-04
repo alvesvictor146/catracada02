@@ -1,0 +1,25 @@
+<section class="shopify-apps-section container" style="padding: 2rem 1.25rem;">
+  {%- for block in section.blocks -%}
+    <div {{ block.shopify_attributes }}>
+      {%- render block -%}
+    </div>
+  {%- endfor -%}
+</section>
+
+{% schema %}
+{
+  "name": "Aplicativos (Apps)",
+  "tag": "section",
+  "class": "section-apps",
+  "blocks": [
+    {
+      "type": "@app"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Aplicativos (Apps)"
+    }
+  ]
+}
+{% endschema %}

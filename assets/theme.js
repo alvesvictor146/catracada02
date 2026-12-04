@@ -9,6 +9,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initMobileNavigation();
   initHeroCarousel();
   initProductCarousel();
+  initProductPage();
   initAjaxCart();
 });
 
@@ -177,6 +178,15 @@ function formatMoneyBRL(cents) {
   return value.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
 }
 
+function escapeHtml(str) {
+  return String(str || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
 function renderCartState(cart) {
   document.querySelectorAll('[data-cart-count]').forEach((el) => {
     el.textContent = cart.item_count;
@@ -185,9 +195,11 @@ function renderCartState(cart) {
   const itemsContainer = document.querySelector('[data-cart-items]');
   const subtotalEl = document.querySelector('[data-cart-subtotal]');
   const pixTotalEl = document.querySelector('[data-cart-pix-total]');
+  const pixDiscount = Number(pixTotalEl?.getAttribute('data-pix-discount') || 10);
+  const pixMultiplier = (100 - pixDiscount) / 100;
 
   if (subtotalEl) subtotalEl.textContent = formatMoneyBRL(cart.total_price);
-  if (pixTotalEl) pixTotalEl.textContent = formatMoneyBRL(Math.round(cart.total_price * 0.9));
+  if (pixTotalEl) pixTotalEl.textContent = formatMoneyBRL(Math.round(cart.total_price * pixMultiplier));
 
   if (!itemsContainer) return;
 
@@ -196,21 +208,27 @@ function renderCartState(cart) {
     return;
   }
 
-  itemsContainer.innerHTML = cart.items.map((item) => `
-    <div class="cart-item" data-line-key="${item.key}">
-      <img class="cart-item__img" src="${item.image || ''}" alt="${item.title}" loading="lazy">
-      <div>
-        <div class="cart-item__title">${item.product_title}</div>
-        <div class="cart-item__price">${formatMoneyBRL(item.final_line_price)}</div>
-        <div class="cart-item__qty">
-          <button type="button" class="cart-qty-btn" onclick="updateCartItemQty('${item.key}', ${item.quantity - 1})">-</button>
-          <span>${item.quantity}</span>
-          <button type="button" class="cart-qty-btn" onclick="updateCartItemQty('${item.key}', ${item.quantity + 1})">+</button>
+  itemsContainer.innerHTML = cart.items.map((item) => {
+    const variantLine = item.variant_title && item.variant_title !== 'Default Title'
+      ? `<div style="font-size:0.78rem; color:var(--color-text-secondary);">${escapeHtml(item.variant_title)}</div>`
+      : '';
+    return `
+      <div class="cart-item" data-line-key="${escapeHtml(item.key)}">
+        <img class="cart-item__img" src="${escapeHtml(item.image || '')}" alt="${escapeHtml(item.title)}" width="70" height="70" loading="lazy">
+        <div>
+          <div class="cart-item__title">${escapeHtml(item.product_title)}</div>
+          ${variantLine}
+          <div class="cart-item__price">${formatMoneyBRL(item.final_line_price)}</div>
+          <div class="cart-item__qty">
+            <button type="button" class="cart-qty-btn" onclick="updateCartItemQty('${escapeHtml(item.key)}', ${item.quantity - 1})">-</button>
+            <span>${item.quantity}</span>
+            <button type="button" class="cart-qty-btn" onclick="updateCartItemQty('${escapeHtml(item.key)}', ${item.quantity + 1})">+</button>
+          </div>
         </div>
+        <button type="button" class="cart-qty-btn" aria-label="Remover" onclick="updateCartItemQty('${escapeHtml(item.key)}', 0)">&times;</button>
       </div>
-      <button type="button" class="cart-qty-btn" aria-label="Remover" onclick="updateCartItemQty('${item.key}', 0)">&times;</button>
-    </div>
-  `).join('');
+    `;
+  }).join('');
 }
 
 window.updateCartItemQty = async function(key, quantity) {
@@ -255,4 +273,88 @@ function handleLocalPreviewCartFallback(form, openDrawer) {
   previewCart.total_price = previewCart.items.reduce((acc, i) => acc + i.final_line_price, 0);
   renderCartState(previewCart);
   openDrawer();
+}
+
+/* Página de Produto: Galeria de Mídia e Troca Dinâmica de Variantes */
+function initProductPage() {
+  const root = document.querySelector('[data-main-product]');
+  if (!root) return;
+
+  const mainImage = root.querySelector('[data-product-main-image]');
+  const thumbs = Array.from(root.querySelectorAll('[data-product-thumb]'));
+
+  const setActiveThumb = (mediaId) => {
+    thumbs.forEach((btn) => {
+      const isActive = String(btn.getAttribute('data-media-id')) === String(mediaId);
+      btn.style.borderColor = isActive ? 'var(--color-accent-red)' : 'var(--color-border-subtle)';
+    });
+  };
+
+  thumbs.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const src = btn.getAttribute('data-media-src');
+      const alt = btn.getAttribute('data-media-alt') || '';
+      const mediaId = btn.getAttribute('data-media-id');
+      if (mainImage && src) {
+        mainImage.src = src;
+        mainImage.alt = alt;
+      }
+      setActiveThumb(mediaId);
+    });
+  });
+
+  const variantSelect = root.querySelector('[data-variant-select]');
+  const variantsJsonEl = root.querySelector('[data-product-variants]');
+  if (!variantSelect || !variantsJsonEl) return;
+
+  let variants = [];
+  try {
+    variants = JSON.parse(variantsJsonEl.textContent);
+  } catch (e) {
+    return;
+  }
+
+  const priceBlock = root.querySelector('[data-price-block]');
+  const compareEl = root.querySelector('[data-price-compare]');
+  const pixEl = root.querySelector('[data-price-pix]');
+  const rawEl = root.querySelector('[data-price-raw]');
+  const instEl = root.querySelector('[data-price-installment]');
+  const form = root.querySelector('[data-ajax-cart-form]');
+  const addBtn = root.querySelector('[data-add-to-cart-btn]');
+  const addBtnText = root.querySelector('[data-add-to-cart-text]');
+
+  const pixDiscount = Number(priceBlock?.getAttribute('data-pix-discount') || 10);
+  const installmentsMax = Number(priceBlock?.getAttribute('data-installments-max') || 3);
+
+  variantSelect.addEventListener('change', () => {
+    const selectedId = Number(variantSelect.value);
+    const variant = variants.find((v) => v.id === selectedId);
+    if (!variant) return;
+
+    const pixCents = Math.round((variant.price * (100 - pixDiscount)) / 100);
+    const instCents = Math.round(variant.price / installmentsMax);
+
+    if (compareEl) {
+      if (variant.compare_at_price > variant.price) {
+        compareEl.textContent = `De ${formatMoneyBRL(variant.compare_at_price)}`;
+        compareEl.style.display = '';
+      } else {
+        compareEl.style.display = 'none';
+      }
+    }
+    if (pixEl) pixEl.textContent = formatMoneyBRL(pixCents);
+    if (rawEl) rawEl.textContent = formatMoneyBRL(variant.price);
+    if (instEl) instEl.textContent = `${installmentsMax}x de ${formatMoneyBRL(instCents)}`;
+    if (form) form.setAttribute('data-product-price', String(variant.price));
+
+    if (addBtn && addBtnText) {
+      addBtn.disabled = !variant.available;
+      addBtnText.textContent = variant.available ? 'COMPRAR AGORA' : 'ESGOTADO';
+    }
+
+    if (mainImage && variant.featured_media_src) {
+      mainImage.src = variant.featured_media_src;
+      if (variant.featured_media_id) setActiveThumb(variant.featured_media_id);
+    }
+  });
 }

@@ -22,73 +22,103 @@
       {%- endif -%}
     </a>
 
-    <!-- Menu Principal Determinado pelo Cliente -->
+    <!-- Menu Principal Determinado pelo Cliente (com suporte a link_list Shopify) -->
     <nav class="site-nav" data-site-nav role="navigation" aria-label="Menu Principal">
-      <!-- 1. NOSSOS PRODUTOS (Com as 6 subcategorias obrigatórias) -->
-      <div class="site-nav__item">
-        <a href="#produtos" class="site-nav__link">
-          NOSSOS PRODUTOS
-          {% render 'icon', icon: 'chevron-down' %}
-        </a>
-        <div class="site-nav__dropdown" role="menu" aria-label="Categorias de Nossos Produtos">
-          <a href="{{ routes.collections_url | default: '/collections' }}/estimulantes" class="site-nav__dropdown-link" role="menuitem">
-            <span>ESTIMULANTES</span>
-            {% render 'icon', icon: 'chevron-right' %}
+      {%- assign custom_menu = linklists[section.settings.menu] -%}
+      {%- if section.settings.use_shopify_menu and custom_menu.links.size > 0 -%}
+        {%- for link in custom_menu.links -%}
+          <div class="site-nav__item">
+            <a href="{{ link.url }}" class="site-nav__link">
+              {{ link.title }}
+              {%- if link.links.size > 0 -%}{% render 'icon', icon: 'chevron-down' %}{%- endif -%}
+            </a>
+            {%- if link.links.size > 0 -%}
+              <div class="site-nav__dropdown" role="menu">
+                {%- for child in link.links -%}
+                  <a href="{{ child.url }}" class="site-nav__dropdown-link" role="menuitem">
+                    <span>{{ child.title }}</span>
+                    {% render 'icon', icon: 'chevron-right' %}
+                  </a>
+                {%- endfor -%}
+              </div>
+            {%- endif -%}
+          </div>
+        {%- endfor -%}
+      {%- else -%}
+        <!-- 1. NOSSOS PRODUTOS (Com as 6 subcategorias obrigatórias) -->
+        <div class="site-nav__item">
+          <a href="#produtos" class="site-nav__link">
+            NOSSOS PRODUTOS
+            {% render 'icon', icon: 'chevron-down' %}
           </a>
-          <a href="{{ routes.collections_url | default: '/collections' }}/creatinas" class="site-nav__dropdown-link" role="menuitem">
-            <span>CREATINAS</span>
-            {% render 'icon', icon: 'chevron-right' %}
-          </a>
-          <a href="{{ routes.collections_url | default: '/collections' }}/pre-treino" class="site-nav__dropdown-link" role="menuitem">
-            <span>PRÉ TREINO</span>
-            {% render 'icon', icon: 'chevron-right' %}
-          </a>
-          <a href="{{ routes.collections_url | default: '/collections' }}/emagrecedores" class="site-nav__dropdown-link" role="menuitem">
-            <span>EMAGRECEDORES</span>
-            {% render 'icon', icon: 'chevron-right' %}
-          </a>
-          <a href="{{ routes.collections_url | default: '/collections' }}/termogenicos" class="site-nav__dropdown-link" role="menuitem">
-            <span>TERMOGÊNICOS</span>
-            {% render 'icon', icon: 'chevron-right' %}
-          </a>
-          <a href="{{ routes.collections_url | default: '/collections' }}/queda-capilar" class="site-nav__dropdown-link" role="menuitem">
-            <span>QUEDA CAPILAR</span>
-            {% render 'icon', icon: 'chevron-right' %}
+          <div class="site-nav__dropdown" role="menu" aria-label="Categorias de Nossos Produtos">
+            <a href="{{ routes.collections_url | default: '/collections' }}/estimulantes" class="site-nav__dropdown-link" role="menuitem">
+              <span>ESTIMULANTES</span>
+              {% render 'icon', icon: 'chevron-right' %}
+            </a>
+            <a href="{{ routes.collections_url | default: '/collections' }}/creatinas" class="site-nav__dropdown-link" role="menuitem">
+              <span>CREATINAS</span>
+              {% render 'icon', icon: 'chevron-right' %}
+            </a>
+            <a href="{{ routes.collections_url | default: '/collections' }}/pre-treino" class="site-nav__dropdown-link" role="menuitem">
+              <span>PRÉ TREINO</span>
+              {% render 'icon', icon: 'chevron-right' %}
+            </a>
+            <a href="{{ routes.collections_url | default: '/collections' }}/emagrecedores" class="site-nav__dropdown-link" role="menuitem">
+              <span>EMAGRECEDORES</span>
+              {% render 'icon', icon: 'chevron-right' %}
+            </a>
+            <a href="{{ routes.collections_url | default: '/collections' }}/termogenicos" class="site-nav__dropdown-link" role="menuitem">
+              <span>TERMOGÊNICOS</span>
+              {% render 'icon', icon: 'chevron-right' %}
+            </a>
+            <a href="{{ routes.collections_url | default: '/collections' }}/queda-capilar" class="site-nav__dropdown-link" role="menuitem">
+              <span>QUEDA CAPILAR</span>
+              {% render 'icon', icon: 'chevron-right' %}
+            </a>
+          </div>
+        </div>
+
+        <!-- 2. COMBOS -->
+        <div class="site-nav__item">
+          <a href="{{ routes.collections_url | default: '/collections' }}/combos" class="site-nav__link">
+            COMBOS
           </a>
         </div>
-      </div>
 
-      <!-- 2. COMBOS -->
-      <div class="site-nav__item">
-        <a href="{{ routes.collections_url | default: '/collections' }}/combos" class="site-nav__link">
-          COMBOS
-        </a>
-      </div>
+        <!-- 3. QUEM SOMOS -->
+        <div class="site-nav__item">
+          <a href="{{ routes.root_url | default: '/' }}#quem-somos" class="site-nav__link">
+            QUEM SOMOS
+          </a>
+        </div>
 
-      <!-- 3. QUEM SOMOS -->
-      <div class="site-nav__item">
-        <a href="#quem-somos" class="site-nav__link">
-          QUEM SOMOS
-        </a>
-      </div>
+        <!-- 4. LOCALIZAÇÃO -->
+        <div class="site-nav__item">
+          <a href="{{ routes.root_url | default: '/' }}#localizacao" class="site-nav__link">
+            LOCALIZAÇÃO
+          </a>
+        </div>
 
-      <!-- 4. LOCALIZAÇÃO -->
-      <div class="site-nav__item">
-        <a href="#localizacao" class="site-nav__link">
-          LOCALIZAÇÃO
-        </a>
-      </div>
-
-      <!-- 5. CONTATO -->
-      <div class="site-nav__item">
-        <a href="#contato" class="site-nav__link">
-          CONTATO
-        </a>
-      </div>
+        <!-- 5. CONTATO -->
+        <div class="site-nav__item">
+          <a href="{{ routes.root_url | default: '/' }}#contato" class="site-nav__link">
+            CONTATO
+          </a>
+        </div>
+      {%- endif -%}
     </nav>
 
-    <!-- Ações Direitas: Carrinho Ajax + Menu Mobile -->
+    <!-- Ações Direitas: Busca + Carrinho Ajax + Menu Mobile -->
     <div class="site-header__actions">
+      <a
+        href="{{ routes.search_url | default: '/search' }}"
+        class="header-action-btn"
+        aria-label="Buscar produtos"
+      >
+        {% render 'icon', icon: 'search' %}
+      </a>
+
       <a
         href="{{ routes.cart_url | default: '/cart' }}"
         class="header-action-btn"
@@ -121,6 +151,12 @@
       "type": "image_picker",
       "id": "logo",
       "label": "Logo da Loja (Catracada_LOGO.png)"
+    },
+    {
+      "type": "checkbox",
+      "id": "use_shopify_menu",
+      "label": "Usar menu dinâmico do painel Shopify",
+      "default": false
     },
     {
       "type": "link_list",

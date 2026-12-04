@@ -1,3 +1,9 @@
+{%- liquid
+  assign pix_discount = settings.pix_discount_percentage | default: 10
+  assign pix_multiplier = 100 | minus: pix_discount
+  assign installments_count = settings.installments_max | default: 3
+-%}
+
 <section class="main-cart-section container" style="padding: 3rem 1.25rem 4rem;">
   <div class="section-header">
     <span class="section-eyebrow">CHECKOUT SEGURO SHOPIFY</span>
@@ -5,20 +11,43 @@
   </div>
 
   {%- if cart.item_count > 0 -%}
-    <form action="{{ routes.cart_url | default: '/cart' }}" method="post" novalidate>
+    <form action="{{ routes.cart_url | default: '/cart' }}" method="post" novalidate id="cart">
       <div style="display:flex; flex-direction:column; gap:1rem; margin-bottom:2rem;">
         {%- for item in cart.items -%}
-          <div class="cart-item" style="grid-template-columns: 80px 1fr auto;">
+          <div class="cart-item" style="grid-template-columns: 80px 1fr auto auto; align-items:center;">
             {%- if item.image -%}
-              <img class="cart-item__img" src="{{ item.image | image_url: width: 160 }}" alt="{{ item.title | escape }}" style="width:80px; height:80px;">
+              <img class="cart-item__img" src="{{ item.image | image_url: width: 160 }}" alt="{{ item.title | escape }}" width="80" height="80" style="width:80px; height:80px;">
             {%- endif -%}
             <div>
               <a href="{{ item.url }}" class="cart-item__title">{{ item.product.title }}</a>
-              <p style="font-size:0.82rem; color:var(--color-text-secondary);">Quantidade: {{ item.quantity }}</p>
+              {%- unless item.product.has_only_default_variant -%}
+                <p style="font-size:0.82rem; color:var(--color-text-secondary); margin:0.15rem 0;">{{ item.variant.title }}</p>
+              {%- endunless -%}
+              <div class="cart-item__qty" style="margin-top:0.5rem;">
+                <a
+                  href="{{ routes.cart_change_url }}?line={{ forloop.index }}&quantity={{ item.quantity | minus: 1 }}"
+                  class="cart-qty-btn"
+                  aria-label="Diminuir quantidade"
+                  style="display:inline-flex; align-items:center; justify-content:center; text-decoration:none;"
+                >-</a>
+                <span>{{ item.quantity }}</span>
+                <a
+                  href="{{ routes.cart_change_url }}?line={{ forloop.index }}&quantity={{ item.quantity | plus: 1 }}"
+                  class="cart-qty-btn"
+                  aria-label="Aumentar quantidade"
+                  style="display:inline-flex; align-items:center; justify-content:center; text-decoration:none;"
+                >+</a>
+              </div>
             </div>
             <div class="cart-item__price" style="font-size:1.1rem;">
               {{ item.final_line_price | money }}
             </div>
+            <a
+              href="{{ routes.cart_change_url }}?line={{ forloop.index }}&quantity=0"
+              class="cart-qty-btn"
+              aria-label="Remover {{ item.title | escape }}"
+              style="display:inline-flex; align-items:center; justify-content:center; text-decoration:none;"
+            >&times;</a>
           </div>
         {%- endfor -%}
       </div>
@@ -29,9 +58,9 @@
           <span>{{ cart.total_price | money }}</span>
         </div>
         <p class="cart-drawer__pix-hint">
-          No PIX (10% OFF): <strong style="color:var(--color-accent-red);">{{ cart.total_price | times: 90 | divided_by: 100 | money }}</strong> ou em até 3x sem juros.
+          No PIX ({{ pix_discount }}% OFF): <strong style="color:var(--color-accent-red);">{{ cart.total_price | times: pix_multiplier | divided_by: 100 | money }}</strong> ou em até {{ installments_count }}x sem juros.
         </p>
-        <button type="submit" name="checkout" class="btn btn--primary btn--full">
+        <button type="submit" name="checkout" class="btn btn--primary btn--full btn-checkout">
           FINALIZAR COMPRA NO CHECKOUT OFICIAL
         </button>
       </div>

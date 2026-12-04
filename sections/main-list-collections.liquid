@@ -1,0 +1,32 @@
+<section class="container" style="padding: 3rem 1.25rem 4rem;">
+  <div class="section-header">
+    <span class="section-eyebrow">CATÁLOGO OFICIAL</span>
+    <h1 class="section-title">TODAS AS <span>CATEGORIAS</span></h1>
+  </div>
+
+  <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.5rem;">
+    {%- for collection in collections -%}
+      <a href="{{ collection.url }}" style="display:block; background:var(--color-bg-card); border:1px solid var(--color-border-subtle); border-radius:var(--radius-md); padding:1.5rem; text-decoration:none; color:inherit;">
+        {%- if collection.image -%}
+          <img
+            src="{{ collection.image | image_url: width: 500 }}"
+            alt="{{ collection.title | escape }}"
+            width="400"
+            height="300"
+            loading="lazy"
+            style="width:100%; height:180px; object-fit:contain; background:#FFFFFF; border-radius:var(--radius-sm); margin-bottom:1rem;"
+          >
+        {%- endif -%}
+        <h2 style="font-size:1.1rem; font-weight:800; margin-bottom:0.35rem;">{{ collection.title }}</h2>
+        <span style="font-size:0.85rem; color:var(--color-text-secondary);">{{ collection.all_products_count }} produtos</span>
+      </a>
+    {%- endfor -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Lista de Coleções",
+  "settings": []
+}
+{% endschema %}

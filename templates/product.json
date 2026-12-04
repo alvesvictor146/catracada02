@@ -2,10 +2,37 @@
   "sections": {
     "main": {
       "type": "main-product",
+      "blocks": {
+        "lai_star_rating": {
+          "type": "shopify://apps/lai-product-reviews/blocks/star_rating_product/cad3c6c6-329e-4416-ba74-b79359b5b6e1",
+          "settings": {
+            "lai_product": ""
+          }
+        }
+      },
+      "block_order": [
+        "lai_star_rating"
+      ],
       "settings": {}
     },
     "diferenciais": {
       "type": "diferenciais",
+      "settings": {}
+    },
+    "apps_reviews": {
+      "type": "apps",
+      "blocks": {
+        "lai_product_section": {
+          "type": "shopify://apps/lai-product-reviews/blocks/lai-product-section/cad3c6c6-329e-4416-ba74-b79359b5b6e1",
+          "settings": {
+            "lai_product": "",
+            "title": ""
+          }
+        }
+      },
+      "block_order": [
+        "lai_product_section"
+      ],
       "settings": {}
     },
     "featured_collection": {
@@ -16,6 +43,7 @@
   "order": [
     "main",
     "diferenciais",
+    "apps_reviews",
     "featured_collection"
   ]
 }

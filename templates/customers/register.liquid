@@ -1,0 +1,13 @@
+<section class="container" style="padding: 3rem 1.25rem; max-width: 480px; margin: 0 auto;">
+  <h1 class="section-title" style="margin-bottom: 1.5rem; text-align:center;">CRIAR <span>CONTA</span></h1>
+  {%- form 'create_customer' -%}
+    {{ form.errors | default_errors }}
+    <div style="display:flex; flex-direction:column; gap:1rem;">
+      <input type="text" name="customer[first_name]" autocomplete="given-name" placeholder="Nome" style="padding:0.85rem 1rem; background:var(--color-bg-card); border:1px solid var(--color-border-subtle); border-radius:var(--radius-sm); color:#FFFFFF;">
+      <input type="text" name="customer[last_name]" autocomplete="family-name" placeholder="Sobrenome" style="padding:0.85rem 1rem; background:var(--color-bg-card); border:1px solid var(--color-border-subtle); border-radius:var(--radius-sm); color:#FFFFFF;">
+      <input type="email" name="customer[email]" autocomplete="email" placeholder="E-mail" required style="padding:0.85rem 1rem; background:var(--color-bg-card); border:1px solid var(--color-border-subtle); border-radius:var(--radius-sm); color:#FFFFFF;">
+      <input type="password" name="customer[password]" autocomplete="new-password" placeholder="Senha" required style="padding:0.85rem 1rem; background:var(--color-bg-card); border:1px solid var(--color-border-subtle); border-radius:var(--radius-sm); color:#FFFFFF;">
+      <button type="submit" class="btn btn--primary btn--full">CADASTRAR</button>
+    </div>
+  {%- endform -%}
+</section>

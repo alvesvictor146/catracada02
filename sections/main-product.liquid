@@ -1,24 +1,72 @@
 {% render 'breadcrumbs' %}
 
-<section class="main-product-section container" style="padding: 2.5rem 1.25rem 4rem;">
+{%- assign current_variant = product.selected_or_first_available_variant -%}
+
+<section class="main-product-section container" style="padding: 2.5rem 1.25rem 4rem;" data-main-product>
   <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2.5rem; align-items: start;">
-    <div style="background: #FFFFFF; border-radius: var(--radius-md); border: 2px solid var(--color-accent-red); padding: 2rem; display: flex; align-items: center; justify-content: center;">
-      {%- if product.featured_image -%}
-        <img
-          src="{{ product.featured_image | image_url: width: 800 }}"
-          alt="{{ product.title | escape }}"
-          width="600"
-          height="600"
-          style="max-height: 460px; object-fit: contain;"
-        >
-      {%- else -%}
-        <img src="{{ 'OIG.png' | asset_url }}" alt="{{ product.title | escape }}" width="400" height="400">
+    <div>
+      <div style="background: #FFFFFF; border-radius: var(--radius-md); border: 2px solid var(--color-accent-red); padding: 2rem; display: flex; align-items: center; justify-content: center;">
+        {%- if current_variant.featured_media -%}
+          {%- assign main_media = current_variant.featured_media -%}
+        {%- elsif product.featured_media -%}
+          {%- assign main_media = product.featured_media -%}
+        {%- endif -%}
+
+        {%- if main_media -%}
+          <img
+            id="ProductMainImage-{{ section.id }}"
+            data-product-main-image
+            src="{{ main_media | image_url: width: 900 }}"
+            alt="{{ main_media.alt | default: product.title | escape }}"
+            width="600"
+            height="600"
+            style="max-height: 460px; object-fit: contain;"
+          >
+        {%- else -%}
+          <img id="ProductMainImage-{{ section.id }}" data-product-main-image src="{{ 'OIG.png' | asset_url }}" alt="{{ product.title | escape }}" width="400" height="400">
+        {%- endif -%}
+      </div>
+
+      {%- if product.media.size > 1 -%}
+        <div style="display: flex; gap: 0.75rem; flex-wrap: wrap; margin-top: 1rem;" aria-label="Galeria do produto">
+          {%- for media in product.media -%}
+            {%- if media.media_type == 'image' -%}
+              <button
+                type="button"
+                data-product-thumb
+                data-media-id="{{ media.id }}"
+                data-media-src="{{ media | image_url: width: 900 }}"
+                data-media-alt="{{ media.alt | default: product.title | escape }}"
+                aria-label="Ver imagem {{ forloop.index }}"
+                style="width: 72px; height: 72px; padding: 4px; background: #FFFFFF; border: 2px solid {% if media.id == main_media.id %}var(--color-accent-red){% else %}var(--color-border-subtle){% endif %}; border-radius: var(--radius-sm); cursor: pointer; overflow: hidden;"
+              >
+                <img
+                  src="{{ media | image_url: width: 160 }}"
+                  alt="{{ media.alt | default: product.title | escape }}"
+                  width="64"
+                  height="64"
+                  loading="lazy"
+                  style="width: 100%; height: 100%; object-fit: contain;"
+                >
+              </button>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
       {%- endif -%}
     </div>
 
     <div style="background: var(--color-bg-card); border: 1px solid var(--color-border-subtle); border-radius: var(--radius-md); padding: 2rem;">
       <span class="section-eyebrow">{{ product.vendor | default: 'CATRACADA / NATURAL ZONE' }}</span>
-      <h1 class="section-title" style="margin-bottom: 1rem;">{{ product.title }}</h1>
+      <h1 class="section-title" style="margin-bottom: 0.75rem;">{{ product.title }}</h1>
+
+      {%- for block in section.blocks -%}
+        {%- case block.type -%}
+          {%- when '@app' -%}
+            <div style="margin-bottom: 0.75rem;" {{ block.shopify_attributes }}>
+              {% render block %}
+            </div>
+        {%- endcase -%}
+      {%- endfor -%}
 
       {% render 'price', product: product %}
 
@@ -27,7 +75,7 @@
         action="{{ routes.cart_add_url | default: '/cart/add' }}"
         data-ajax-cart-form
         data-product-title="{{ product.title | escape }}"
-        data-product-price="{{ product.price }}"
+        data-product-price="{{ current_variant.price }}"
         style="margin: 1.5rem 0;"
       >
         {%- unless product.has_only_default_variant -%}
@@ -36,21 +84,22 @@
             <select
               name="id"
               id="ProductSelect-{{ section.id }}"
+              data-variant-select
               style="width:100%; padding:0.8rem; background:var(--color-bg-primary); border:1px solid var(--color-border-red); border-radius:var(--radius-sm); color:#FFFFFF;"
             >
               {%- for variant in product.variants -%}
                 <option
                   value="{{ variant.id }}"
-                  {% if variant == product.selected_or_first_available_variant %}selected="selected"{% endif %}
+                  {% if variant == current_variant %}selected="selected"{% endif %}
                   {% unless variant.available %}disabled="disabled"{% endunless %}
                 >
-                  {{ variant.title }} - {{ variant.price | money }}
+                  {{ variant.title }} - {{ variant.price | money }}{% unless variant.available %} ({{ 'products.product.sold_out' | t }}){% endunless %}
                 </option>
               {%- endfor -%}
             </select>
           </div>
         {%- else -%}
-          <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+          <input type="hidden" name="id" value="{{ current_variant.id }}">
         {%- endunless -%}
 
         <div style="display:flex; gap:0.75rem; margin-bottom: 1rem;">
@@ -60,25 +109,37 @@
             value="1"
             min="1"
             aria-label="Quantidade"
-            style="width: 80px; text-align:center; background:var(--color-bg-primary); border:1px solid var(--color-border-subtle); border-radius:var(--radius-sm); font-weight:800;"
+            style="width: 80px; text-align:center; background:var(--color-bg-primary); border:1px solid var(--color-border-subtle); border-radius:var(--radius-sm); font-weight:800; color:#FFFFFF;"
           >
           <button
             type="submit"
             class="btn btn--primary btn--full"
-            {% unless product.available %}disabled{% endunless %}
+            data-add-to-cart-btn
+            {% unless current_variant.available %}disabled{% endunless %}
           >
             {% render 'icon', icon: 'cart' %}
-            {%- if product.available -%}COMPRAR AGORA{%- else -%}ESGOTADO{%- endif -%}
+            <span data-add-to-cart-text>
+              {%- if current_variant.available -%}COMPRAR AGORA{%- else -%}ESGOTADO{%- endif -%}
+            </span>
           </button>
         </div>
       </form>
 
-      {%- for block in section.blocks -%}
-        {%- case block.type -%}
-          {%- when '@app' -%}
-            {% render block %}
-        {%- endcase -%}
-      {%- endfor -%}
+      <script type="application/json" data-product-variants>
+        [
+          {%- for variant in product.variants -%}
+            {
+              "id": {{ variant.id }},
+              "title": {{ variant.title | json }},
+              "price": {{ variant.price }},
+              "compare_at_price": {{ variant.compare_at_price | default: 0 }},
+              "available": {{ variant.available | json }},
+              "featured_media_id": {{ variant.featured_media.id | default: 'null' }},
+              "featured_media_src": {% if variant.featured_media %}{{ variant.featured_media | image_url: width: 900 | json }}{% else %}null{% endif %}
+            }{% unless forloop.last %},{% endunless %}
+          {%- endfor -%}
+        ]
+      </script>
 
       <div style="border-top: 1px solid var(--color-border-subtle); padding-top: 1.25rem; color: var(--color-text-secondary); font-size: 0.95rem;">
         {{ product.description }}
