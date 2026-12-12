@@ -193,6 +193,12 @@ button {
   text-align: center;
 }
 
+.btn svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
 .btn--primary {
   background: linear-gradient(135deg, var(--color-accent-red) 0%, var(--color-accent-red-dark) 100%);
   color: var(--color-text-primary);
