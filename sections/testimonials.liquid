@@ -1,19 +1,129 @@
-<section class="testimonials-section container" style="padding: 3rem 1.25rem;">
-  <div class="section-header">
-    <span class="section-eyebrow">PROVA SOCIAL</span>
-    <h2 class="section-title">AVALIAÇÕES <span>GOOGLE &amp; LOJA 01</span></h2>
-  </div>
-  <div style="text-align:center;">
-    <a href="{{ settings.google_review_link | default: 'https://g.page/r/CbuLKDucytYzEAE/review' }}" target="_blank" rel="noopener noreferrer" class="btn btn--outline">
-      {% render 'icon', icon: 'google' %}
-      VER E PUBLICAR AVALIAÇÃO NO GOOGLE
-    </a>
+{%- comment -%}
+  Section: testimonials.liquid
+  Carrossel horizontal de feedbacks reais dos clientes (Google Avaliações)
+  Posicionado na tela inicial logo abaixo dos produtos e acima dos 5 diferenciais
+{%- endcomment -%}
+
+<section id="feedbacks" class="testimonials-section" aria-label="Feedback dos Nossos Clientes">
+  <div class="container">
+    <div class="carousel-toolbar">
+      <div class="section-header">
+        <span class="section-eyebrow">
+          {% render 'icon', icon: 'google' %}
+          AVALIAÇÕES VERIFICADAS 5 ESTRELAS
+        </span>
+        <h2 class="section-title">
+          FEEDBACK DOS <span>NOSSOS CLIENTES</span>
+        </h2>
+        <p class="section-subtitle">
+          Veja o que quem já comprou na <strong>Catracada / Natural Zone</strong> está dizendo no Google.
+        </p>
+      </div>
+
+      <div class="carousel-nav-buttons">
+        <button type="button" class="carousel-btn" data-feedback-prev aria-label="Avaliação anterior">
+          {% render 'icon', icon: 'chevron-left' %}
+        </button>
+        <button type="button" class="carousel-btn" data-feedback-next aria-label="Próxima avaliação">
+          {% render 'icon', icon: 'chevron-right' %}
+        </button>
+      </div>
+    </div>
+
+    <div class="feedback-carousel-track" data-feedback-track>
+      {%- if section.blocks.size > 0 -%}
+        {%- for block in section.blocks -%}
+          <article class="feedback-card" {{ block.shopify_attributes }}>
+            {%- if block.settings.image != blank -%}
+              <img
+                class="feedback-card__img"
+                src="{{ block.settings.image | image_url: width: 900 }}"
+                alt="{{ block.settings.alt | default: 'Avaliação de cliente Catracada Natural Zone' | escape }}"
+                loading="lazy"
+              >
+            {%- elsif block.settings.asset_name != blank -%}
+              <img
+                class="feedback-card__img"
+                src="{{ block.settings.asset_name | asset_url }}"
+                alt="{{ block.settings.alt | default: 'Avaliação de cliente Catracada Natural Zone' | escape }}"
+                loading="lazy"
+              >
+            {%- endif -%}
+          </article>
+        {%- endfor -%}
+      {%- else -%}
+        <article class="feedback-card">
+          <img class="feedback-card__img" src="{{ 'feedback-1-mayra.jpg' | asset_url }}" alt="Avaliação 5 estrelas de Mayra Dias" loading="lazy">
+        </article>
+        <article class="feedback-card">
+          <img class="feedback-card__img" src="{{ 'feedback-2-david.jpg' | asset_url }}" alt="Avaliação 5 estrelas de David Silva" loading="lazy">
+        </article>
+        <article class="feedback-card">
+          <img class="feedback-card__img" src="{{ 'feedback-3-danilo.jpg' | asset_url }}" alt="Avaliação 5 estrelas de Danilo Silva" loading="lazy">
+        </article>
+        <article class="feedback-card">
+          <img class="feedback-card__img" src="{{ 'feedback-4-fernandes.jpg' | asset_url }}" alt="Avaliação 5 estrelas de Fernandes" loading="lazy">
+        </article>
+        <article class="feedback-card">
+          <img class="feedback-card__img" src="{{ 'feedback-5-walter.jpg' | asset_url }}" alt="Avaliação 5 estrelas de Walter Antonio" loading="lazy">
+        </article>
+        <article class="feedback-card">
+          <img class="feedback-card__img" src="{{ 'feedback-6-francisco.jpg' | asset_url }}" alt="Avaliação 5 estrelas de Francisco Cleiton Alves" loading="lazy">
+        </article>
+        <article class="feedback-card">
+          <img class="feedback-card__img" src="{{ 'feedback-7-renata.jpg' | asset_url }}" alt="Avaliação 5 estrelas de Renata Mazzeo" loading="lazy">
+        </article>
+        <article class="feedback-card">
+          <img class="feedback-card__img" src="{{ 'feedback-8-josivan.jpg' | asset_url }}" alt="Avaliação 5 estrelas de Josivan BOBSHOW48" loading="lazy">
+        </article>
+      {%- endif -%}
+    </div>
+
+    <div class="testimonials-footer-cta">
+      <a
+        href="{{ settings.google_review_link | default: 'https://g.page/r/CbuLKDucytYzEAE/review' }}"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn btn--outline"
+      >
+        {% render 'icon', icon: 'google' %}
+        VER E AVALIAR NO GOOGLE
+      </a>
+    </div>
   </div>
 </section>
 
 {% schema %}
 {
-  "name": "Depoimentos Google",
-  "settings": []
+  "name": "Feedback dos Clientes",
+  "blocks": [
+    {
+      "type": "feedback",
+      "name": "Imagem de Feedback",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Imagem do Feedback (Opcional)"
+        },
+        {
+          "type": "text",
+          "id": "asset_name",
+          "label": "Ou nome do arquivo em assets/"
+        },
+        {
+          "type": "text",
+          "id": "alt",
+          "label": "Descrição da imagem",
+          "default": "Avaliação 5 estrelas no Google"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Feedback dos Clientes (Carrossel)"
+    }
+  ]
 }
 {% endschema %}

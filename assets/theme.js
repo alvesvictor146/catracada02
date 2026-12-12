@@ -9,9 +9,43 @@ document.addEventListener('DOMContentLoaded', () => {
   initMobileNavigation();
   initHeroCarousel();
   initProductCarousel();
+  initFeedbackCarousel();
   initProductPage();
   initAjaxCart();
 });
+
+/* 2.5. Carrossel Horizontal de Feedback dos Clientes */
+function initFeedbackCarousel() {
+  const track = document.querySelector('[data-feedback-track]');
+  const prevBtn = document.querySelector('[data-feedback-prev]');
+  const nextBtn = document.querySelector('[data-feedback-next]');
+  if (!track) return;
+
+  const getStep = () => {
+    const firstCard = track.querySelector('.feedback-card');
+    return firstCard ? firstCard.getBoundingClientRect().width + 20 : 340;
+  };
+
+  if (prevBtn) {
+    prevBtn.addEventListener('click', () => {
+      if (track.scrollLeft <= 10) {
+        track.scrollTo({ left: track.scrollWidth, behavior: 'smooth' });
+      } else {
+        track.scrollBy({ left: -getStep(), behavior: 'smooth' });
+      }
+    });
+  }
+
+  if (nextBtn) {
+    nextBtn.addEventListener('click', () => {
+      if (track.scrollLeft + track.clientWidth >= track.scrollWidth - 10) {
+        track.scrollTo({ left: 0, behavior: 'smooth' });
+      } else {
+        track.scrollBy({ left: getStep(), behavior: 'smooth' });
+      }
+    });
+  }
+}
 
 /* 1.5. Carrossel dos 4 Itens à Direita do Hero */
 function initHeroCarousel() {

@@ -76,6 +76,10 @@
   .product-carousel-track {
     grid-template-columns: repeat(2, 1fr);
   }
+
+  .feedback-card {
+    flex: 0 0 calc((100% - 1.25rem) / 2);
+  }
 }
 
 @media (max-width: 640px) {
@@ -111,6 +115,10 @@
 
   .product-carousel-track {
     grid-template-columns: 1fr;
+  }
+
+  .feedback-card {
+    flex: 0 0 86%;
   }
   .announcement-bar__inner {
     gap: 0.65rem;

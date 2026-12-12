@@ -10,6 +10,10 @@
       "type": "featured-collection",
       "settings": {}
     },
+    "testimonials": {
+      "type": "testimonials",
+      "settings": {}
+    },
     "diferenciais": {
       "type": "diferenciais",
       "settings": {}
@@ -26,6 +30,7 @@
   "order": [
     "hero_banner",
     "featured_collection",
+    "testimonials",
     "diferenciais",
     "category_grid",
     "brand_story"
