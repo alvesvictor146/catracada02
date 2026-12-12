@@ -122,13 +122,13 @@
         "type": "textarea",
         "id": "store_address",
         "label": "Endereço da Loja Física",
-        "default": "Estrada Dom João Nery, 1843 - Vila Silva Teles, São Paulo - SP, CEP: 08452-340"
+        "default": "Estrada Dom João Nery, 1843 - Vila Silva Teles, São Paulo - SP, CEP: 08110-000"
       },
       {
         "type": "text",
         "id": "google_maps_embed_url",
         "label": "URL do Google Maps Embed",
-        "default": "https://www.google.com/maps?q=Estrada+Dom+Jo%C3%A3o+Nery,+1843+-+Vila+Silva+Teles,+S%C3%A3o+Paulo+-+SP,+08452-340&output=embed"
+        "default": "https://www.google.com/maps?q=Estrada+Dom+Jo%C3%A3o+Nery,+1843+-+Vila+Silva+Teles,+S%C3%A3o+Paulo+-+SP,+08110-000&output=embed"
       }
     ]
   }

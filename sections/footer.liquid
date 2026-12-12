@@ -98,14 +98,14 @@
             {% render 'icon', icon: 'map-pin' %}
             <div>
               <strong>Natural Zone Produtos Naturais e Suplementos - Loja 01</strong><br>
-              {{ settings.store_address | default: 'Estrada Dom João Nery, 1843 - Vila Silva Teles, São Paulo - SP, CEP: 08452-340' }}
+              {{ settings.store_address | default: 'Estrada Dom João Nery, 1843 - Vila Silva Teles, São Paulo - SP, CEP: 08110-000' }}
             </div>
           </div>
 
           <div class="footer-map-card__iframe-wrap">
             <iframe
               title="Mapa de Localização Natural Zone - Loja 01"
-              src="{{ settings.google_maps_embed_url | default: 'https://www.google.com/maps?q=Estrada+Dom+Jo%C3%A3o+Nery,+1843+-+Vila+Silva+Teles,+S%C3%A3o+Paulo+-+SP,+08452-340&output=embed' }}"
+              src="{{ settings.google_maps_embed_url | default: 'https://www.google.com/maps?q=Estrada+Dom+Jo%C3%A3o+Nery,+1843+-+Vila+Silva+Teles,+S%C3%A3o+Paulo+-+SP,+08110-000&output=embed' }}"
               loading="lazy"
               referrerpolicy="no-referrer-when-downgrade"
               allowfullscreen
