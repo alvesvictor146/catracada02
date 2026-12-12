@@ -179,6 +179,13 @@
   padding-left: 1.15rem;
 }
 
+.site-nav__dropdown-link svg {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  color: var(--color-accent-red);
+}
+
 /* Ações do Header (Busca, Carrinho, Menu Mobile) */
 .site-header__actions {
   display: flex;
@@ -213,6 +220,7 @@
 .header-action-btn svg {
   width: 20px;
   height: 20px;
+  flex-shrink: 0;
 }
 
 .cart-count-badge {
