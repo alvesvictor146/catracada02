@@ -2,10 +2,11 @@
   Section: featured-collection.liquid
   Diretriz do Cliente:
   - Posicionado logo após o Hero para compra imediata
-  - PRODUTOS PARA CARROSSEL:
-    1. CATRACADA TEST
-    2. BLACK DRAGON TEST
-    3. CATRACADA TURBO
+  - Prioriza:
+    1) Produtos selecionados no Editor (product_list)
+    2) Coleção selecionada no Editor (collection)
+    3) Handles reais da loja Catracada (32944679, black-dragon-testo-90-tablets, lancamento-catracada-turbo-forca-energia-potencia, etc.)
+    4) Coleção 'linha-catracada' como fallback automático de produtos reais
 {%- endcomment -%}
 
 <section id="produtos" class="featured-carousel-section" aria-label="Produtos em Destaque para Compra">
@@ -39,114 +40,64 @@
         {%- for product in section.settings.product_list -%}
           {% render 'product-card', product: product %}
         {%- endfor -%}
+      {%- elsif section.settings.collection != blank and section.settings.collection.products_count > 0 -%}
+        {%- for product in section.settings.collection.products limit: 9 -%}
+          {% render 'product-card', product: product %}
+        {%- endfor -%}
       {%- else -%}
-        <!-- 1. CATRACADA TEST -->
-        {% render 'product-card',
-          product: all_products['catracada-test'],
-          fallback_title: 'CATRACADA TEST',
-          category_label: 'ESTIMULANTE & VIGOR MASCULINO',
-          badge_text: 'MAIS VENDIDO',
-          fallback_desc: '60 Cápsulas (34g). Fórmula concentrada com Vitaminas B3 e B6, Magnésio, Zinco, L-Arginina, Taurina e Saponinas para máxima disposição e vigor.',
-          fallback_price: 7990,
-          fallback_compare: 9990,
-          fallback_image: 'OIG.png'
-        %}
+        {%- assign p1 = all_products['32944679'] -%}
+        {%- assign p2 = all_products['black-dragon-testo-90-tablets'] -%}
+        {%- assign p3 = all_products['lancamento-catracada-turbo-forca-energia-potencia'] -%}
+        {%- assign p4 = all_products['kit-catracada-black-catracada-test-dragon-testo'] -%}
+        {%- assign p5 = all_products['kit-dragon-testo-catracada-turbo'] -%}
+        {%- assign p6 = all_products['combo-do-alemao-catracada-test-black-dragon-l-arginina'] -%}
+        {%- assign p7 = all_products['kit-poe-na-chapa-dragon-catracada-turbo-dilapower-pink-lemonade'] -%}
+        {%- assign p8 = all_products['lancamento-3-catracada-turbo-forca-energia-potencia'] -%}
+        {%- assign p9 = all_products['promocao-2-black-dragon-testo-90-capsulas-cada'] -%}
 
-        <!-- 2. BLACK DRAGON TEST -->
-        {% render 'product-card',
-          product: all_products['black-dragon-test'],
-          fallback_title: 'BLACK DRAGON TEST',
-          category_label: 'POWER BLEND • 90% SAPONINS',
-          badge_text: 'FÓRMULA AVANÇADA',
-          fallback_desc: '90 Tabletes (1.1g por tablete). Black Dragon Labs com Tribulus Terrestris, Maca Peruana Power Blend, Fenogreco e Arginina.',
-          fallback_price: 8990,
-          fallback_compare: 11990,
-          fallback_image: 'black-dragon-test.jpeg'
-        %}
-
-        <!-- 3. CATRACADA TURBO -->
-        {% render 'product-card',
-          product: all_products['catracada-turbo'],
-          fallback_title: 'CATRACADA TURBO',
-          category_label: 'MÁXIMA FORÇA & EXPLOSÃO',
-          badge_text: 'TURBO PERFORMANCE',
-          fallback_desc: '60 Cápsulas (34g). Extrato de Fenogreco (300mg), Arginina, Beta-Alanina, Taurina, Cafeína, Guaraná, Zinco (29mg) e Boro (8mg).',
-          fallback_price: 9990,
-          fallback_compare: 12990,
-          fallback_image: 'catracada-turbo.jpeg'
-        %}
-
-        <!-- 4. DILA POWER BLACK UVA 300G -->
-        {% render 'product-card',
-          product: all_products['dila-power-black-uva-300g'],
-          fallback_title: 'DILA POWER BLACK UVA 300G',
-          category_label: 'PRÉ TREINO • EXPLOSÃO MUSCULAR',
-          badge_text: 'PRÉ-TREINO INSANO',
-          fallback_desc: 'Suplemento em pó Sabor Uva (300g). Fórmula com Beta-Alanina, L-Arginina, Taurina, L-Glicina, L-Tirosina, Ácido Aspártico e Cafeína.',
-          fallback_price: 10990,
-          fallback_compare: 13990,
-          fallback_image: 'dila-power-black-uva-300g.png'
-        %}
-
-        <!-- 5. CREATINA CATRACADA PURA 300G -->
-        {% render 'product-card',
-          product: all_products['creatina-catracada-pura-300g'],
-          fallback_title: 'CREATINA CATRACADA PURA 300G',
-          category_label: 'CREATINAS • FORÇA & VOLUME',
-          badge_text: '100% PURA',
-          fallback_desc: 'Creatina Monohidratada Micronizada (300g). Aumento de força explosiva, ganho de volume muscular e recuperação acelerada entre treinos.',
-          fallback_price: 8990,
-          fallback_compare: 11990,
-          fallback_image: 'dila-power-black-uva-300g.png'
-        %}
-
-        <!-- 6. CATRACADA THERMO FIRE -->
-        {% render 'product-card',
-          product: all_products['catracada-thermo-fire'],
-          fallback_title: 'CATRACADA THERMO FIRE',
-          category_label: 'TERMOGÊNICOS • METABOLISMO ATIVO',
-          badge_text: 'QUEIMA EXTREMA',
-          fallback_desc: '60 Cápsulas ultra concentradas com Cafeína Anidra (200mg), Extrato de Laranja Moro, Pimenta Caiena, Cromo e Chá Verde para definição.',
-          fallback_price: 8490,
-          fallback_compare: 10990,
-          fallback_image: 'catracada-turbo.jpeg'
-        %}
-
-        <!-- 7. CATRACADA SLIMZINHO REDUTOR -->
-        {% render 'product-card',
-          product: all_products['catracada-slimzinho-redutor'],
-          fallback_title: 'CATRACADA SLIMZINHO REDUTOR',
-          category_label: 'EMAGRECEDORES • CONTROLE & MEDIDAS',
-          badge_text: 'DESAFIO REDUTOR',
-          fallback_desc: '60 Cápsulas com Psyllium, Espirulina, Quitosana, Picolinato de Cromo e L-Carnitina para saciedade prolongada e redução de medidas.',
-          fallback_price: 7990,
-          fallback_compare: 10490,
-          fallback_image: 'black-dragon-test.jpeg'
-        %}
-
-        <!-- 8. CATRACADA HAIR FORCE -->
-        {% render 'product-card',
-          product: all_products['catracada-hair-force'],
-          fallback_title: 'CATRACADA HAIR FORCE',
-          category_label: 'QUEDA CAPILAR • FORÇA & CRESCIMENTO',
-          badge_text: 'ANTI-QUEDA',
-          fallback_desc: '60 Cápsulas com Biotina concentrada, Zinco Quelato, Selênio, Silício Orgânico e Complexo B para fortalecimento capilar e barba.',
-          fallback_price: 7490,
-          fallback_compare: 9990,
-          fallback_image: 'OIG.png'
-        %}
-
-        <!-- 9. COMBO ULTRA VITALIDADE (3X) -->
-        {% render 'product-card',
-          product: all_products['combo-ultra-vitalidade'],
-          fallback_title: 'COMBO ULTRA VITALIDADE (3X)',
-          category_label: 'COMBOS • TRATAMENTO 90 DIAS',
-          badge_text: 'MAIOR ECONOMIA',
-          fallback_desc: 'Kit completo com 1x Catracada Test + 1x Black Dragon Test + 1x Catracada Turbo. Ciclo completo de alta performance com desconto máximo.',
-          fallback_price: 21990,
-          fallback_compare: 26970,
-          fallback_image: 'catracada-turbo.jpeg'
-        %}
+        {%- if p1 != blank or p2 != blank or p3 != blank -%}
+          {%- if p1 != blank -%}{% render 'product-card', product: p1, badge_text: 'MAIS VENDIDO' %}{%- endif -%}
+          {%- if p2 != blank -%}{% render 'product-card', product: p2, badge_text: 'FÓRMULA AVANÇADA' %}{%- endif -%}
+          {%- if p3 != blank -%}{% render 'product-card', product: p3, badge_text: 'TURBO PERFORMANCE' %}{%- endif -%}
+          {%- if p4 != blank -%}{% render 'product-card', product: p4, badge_text: 'KIT OFICIAL' %}{%- endif -%}
+          {%- if p5 != blank -%}{% render 'product-card', product: p5, badge_text: 'COMBO DUPLO' %}{%- endif -%}
+          {%- if p6 != blank -%}{% render 'product-card', product: p6, badge_text: 'COMBO COMPLETO' %}{%- endif -%}
+          {%- if p7 != blank -%}{% render 'product-card', product: p7, badge_text: 'ALTA PERFORMANCE' %}{%- endif -%}
+          {%- if p8 != blank -%}{% render 'product-card', product: p8, badge_text: 'KIT 3 POTES' %}{%- endif -%}
+          {%- if p9 != blank -%}{% render 'product-card', product: p9, badge_text: 'PROMOÇÃO 2X' %}{%- endif -%}
+        {%- elsif collections['linha-catracada'] != blank and collections['linha-catracada'].products_count > 0 -%}
+          {%- for product in collections['linha-catracada'].products limit: 9 -%}
+            {% render 'product-card', product: product %}
+          {%- endfor -%}
+        {%- else -%}
+          {% render 'product-card',
+            fallback_title: 'CATRACADA TEST',
+            category_label: 'ESTIMULANTE & VIGOR MASCULINO',
+            badge_text: 'MAIS VENDIDO',
+            fallback_desc: '60 Cápsulas (34g). Fórmula concentrada com Vitaminas B3 e B6, Magnésio, Zinco, L-Arginina, Taurina e Saponinas para máxima disposição e vigor.',
+            fallback_price: 8000,
+            fallback_compare: 9990,
+            fallback_image: 'OIG.png'
+          %}
+          {% render 'product-card',
+            fallback_title: 'BLACK DRAGON TEST',
+            category_label: 'POWER BLEND • 90% SAPONINS',
+            badge_text: 'FÓRMULA AVANÇADA',
+            fallback_desc: '90 Tabletes (1.1g por tablete). Black Dragon Labs com Tribulus Terrestris, Maca Peruana Power Blend, Fenogreco e Arginina.',
+            fallback_price: 9000,
+            fallback_compare: 11990,
+            fallback_image: 'black-dragon-test.jpeg'
+          %}
+          {% render 'product-card',
+            fallback_title: 'CATRACADA TURBO',
+            category_label: 'MÁXIMA FORÇA & EXPLOSÃO',
+            badge_text: 'TURBO PERFORMANCE',
+            fallback_desc: '60 Cápsulas (34g). Extrato de Fenogreco (300mg), Arginina, Beta-Alanina, Taurina, Cafeína, Guaraná, Zinco (29mg) e Boro (8mg).',
+            fallback_price: 8000,
+            fallback_compare: 9990,
+            fallback_image: 'catracada-turbo.jpeg'
+          %}
+        {%- endif -%}
       {%- endif -%}
     </div>
   </div>
@@ -159,8 +110,13 @@
     {
       "type": "product_list",
       "id": "product_list",
-      "label": "Selecionar Produtos do Carrossel (Catracada Test, Black Dragon Test, Catracada Turbo)",
-      "limit": 8
+      "label": "Selecionar Produtos do Carrossel",
+      "limit": 12
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Ou selecionar Coleção inteira"
     }
   ],
   "presets": [

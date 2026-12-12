@@ -22,6 +22,11 @@
         "type": "shopify://apps/lai-product-reviews/blocks/appBlockEmbed/cad3c6c6-329e-4416-ba74-b79359b5b6e1",
         "disabled": false,
         "settings": {}
+      },
+      "mercado_pago_antifraud_plus": {
+        "type": "shopify://apps/mercado-pago-antifraud-plus/blocks/embed-block/b19ea721-f94a-4308-bee5-0057c043bac5",
+        "disabled": false,
+        "settings": {}
       }
     }
   }

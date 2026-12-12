@@ -1,0 +1,21 @@
+# Preview local e GitHub Pages (nao enviar para Shopify)
+index.html
+preview.html
+subir_github_pages.bat
+README.md
+ARCHITECTURE.md
+.github/
+.git/
+.gitignore
+.nojekyll
+
+# Midias brutas da raiz (as oficiais ja estao em assets/)
+Catracada_LOGO.png
+DILA POWER BLACK UVA 300G.png
+OIG.jpg.jpeg
+OIG.png
+Produto_em_destaque_com_tempestade_3a642322_1080p.mp4
+Untitled Scene 11-23 14_39_13.zip
+WhatsApp Image 2026-11-24 at 20.09.45.jpeg
+WhatsApp Image 2026-11-24 at 20.13.23.jpeg
+WhatsApp_Image_2026-11-23_at_10.58.55_f44864ea.jpg
