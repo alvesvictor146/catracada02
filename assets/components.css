@@ -1477,3 +1477,118 @@
   width: 22px;
   height: 22px;
 }
+
+/* Popup / Modal de Cupom Primeira Compra */
+.coupon-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 2500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+
+.coupon-modal.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.coupon-modal__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(4, 8, 16, 0.78);
+  backdrop-filter: blur(5px);
+}
+
+.coupon-modal__dialog {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 440px;
+  background: linear-gradient(155deg, #0D172A 0%, #162447 55%, #4B0C14 100%);
+  border: 2px solid var(--color-accent-red);
+  border-radius: var(--radius-lg);
+  padding: 2.25rem 1.75rem 1.75rem;
+  text-align: center;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
+}
+
+.coupon-modal__close {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.85rem;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(6, 11, 22, 0.7);
+  color: #FFFFFF;
+  font-size: 1.35rem;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.coupon-modal__title {
+  font-family: var(--font-heading);
+  font-size: clamp(1.35rem, 3vw, 1.75rem);
+  font-weight: 900;
+  line-height: 1.15;
+  margin-bottom: 0.65rem;
+  color: #FFFFFF;
+}
+
+.coupon-modal__title span {
+  color: var(--color-accent-red);
+}
+
+.coupon-modal__desc {
+  font-size: 0.92rem;
+  color: var(--color-text-secondary);
+  margin-bottom: 1.25rem;
+  line-height: 1.5;
+}
+
+.coupon-modal__code-box {
+  background: rgba(6, 11, 22, 0.85);
+  border: 1.5px dashed var(--color-accent-red);
+  border-radius: var(--radius-sm);
+  padding: 0.85rem 1rem;
+  margin-bottom: 1.1rem;
+}
+
+.coupon-modal__code-label {
+  display: block;
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  color: var(--color-text-secondary);
+  margin-bottom: 0.2rem;
+}
+
+.coupon-modal__code {
+  font-family: var(--font-heading);
+  font-size: 1.45rem;
+  letter-spacing: 0.1em;
+  color: #FFFFFF;
+}
+
+.coupon-modal__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.coupon-modal__dismiss {
+  background: transparent;
+  border: none;
+  color: var(--color-text-secondary);
+  font-size: 0.8rem;
+  text-decoration: underline;
+  cursor: pointer;
+}

@@ -12,6 +12,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initFeedbackCarousel();
   initProductPage();
   initCouponCopy();
+  initCouponPopup();
   initAjaxCart();
 });
 
@@ -424,4 +425,34 @@ function initCouponCopy() {
       }, 2200);
     });
   });
+}
+
+/* Popup de Cupom ao Abrir o Site (PRIMEIRA10) */
+function initCouponPopup() {
+  const modal = document.querySelector('[data-coupon-modal]');
+  if (!modal) return;
+
+  const storageKey = 'catracada_coupon_popup_closed';
+  if (sessionStorage.getItem(storageKey) === '1') return;
+
+  const closeModal = () => {
+    modal.classList.remove('is-open');
+    modal.setAttribute('aria-hidden', 'true');
+    sessionStorage.setItem(storageKey, '1');
+  };
+
+  modal.querySelectorAll('[data-coupon-close]').forEach((el) => {
+    el.addEventListener('click', closeModal);
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal.classList.contains('is-open')) {
+      closeModal();
+    }
+  });
+
+  setTimeout(() => {
+    modal.classList.add('is-open');
+    modal.setAttribute('aria-hidden', 'false');
+  }, 600);
 }

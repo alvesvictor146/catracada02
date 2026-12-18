@@ -1,0 +1,35 @@
+{%- comment -%}
+  Snippet: coupon-popup.liquid
+  Modal exibido ao abrir o site anunciando o cupom PRIMEIRA10 (10% OFF na 1ª compra)
+{%- endcomment -%}
+
+<div class="coupon-modal" data-coupon-modal aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="CouponModalTitle">
+  <div class="coupon-modal__backdrop" data-coupon-close></div>
+  <div class="coupon-modal__dialog">
+    <button type="button" class="coupon-modal__close" data-coupon-close aria-label="Fechar anúncio">&times;</button>
+    <span class="section-eyebrow" style="margin-bottom: 0.65rem;">
+      {% render 'icon', icon: 'bolt' %}
+      CUPOM PRIMEIRA COMPRA • 10% OFF
+    </span>
+    <h2 id="CouponModalTitle" class="coupon-modal__title">
+      GANHE <span>10% OFF</span> NA SUA PRIMEIRA COMPRA
+    </h2>
+    <p class="coupon-modal__desc">
+      Copie o cupom abaixo e aplique no checkout. Em pedidos acima de <strong>R$ 200,00</strong> você também ganha <strong>Frete Grátis</strong>!
+    </p>
+
+    <div class="coupon-modal__code-box">
+      <span class="coupon-modal__code-label">SEU CUPOM DE DESCONTO</span>
+      <strong class="coupon-modal__code">PRIMEIRA10</strong>
+    </div>
+
+    <div class="coupon-modal__actions">
+      <button type="button" class="btn btn--primary btn--full" data-copy-coupon="PRIMEIRA10">
+        COPIAR CUPOM PRIMEIRA10
+      </button>
+      <button type="button" class="coupon-modal__dismiss" data-coupon-close>
+        Agora não, continuar navegando
+      </button>
+    </div>
+  </div>
+</div>

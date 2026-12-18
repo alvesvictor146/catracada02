@@ -13,16 +13,6 @@
       "type": "featured-collection",
       "settings": {}
     },
-    "promotional_banner": {
-      "type": "promotional-banner",
-      "settings": {
-        "tag": "CUPOM PRIMEIRA COMPRA • 10% OFF",
-        "heading": "GANHE 10% OFF NA SUA PRIMEIRA COMPRA",
-        "subtitle": "Aplique o cupom no checkout para garantir 10% de desconto. Acima de R$ 200,00 você também ganha Frete Grátis!",
-        "coupon_code": "PRIMEIRA10",
-        "btn_text": "COPIAR CUPOM"
-      }
-    },
     "testimonials": {
       "type": "testimonials",
       "settings": {}
@@ -43,7 +33,6 @@
   "order": [
     "hero_banner",
     "featured_collection",
-    "promotional_banner",
     "testimonials",
     "diferenciais",
     "category_grid",
