@@ -3,9 +3,8 @@
   Gaveta lateral de carrinho integrada à Shopify Ajax Cart API e ao Checkout (/cart / /checkout)
 {%- endcomment -%}
 {%- liquid
-  assign pix_discount = settings.pix_discount_percentage | default: 10
-  assign pix_multiplier = 100 | minus: pix_discount
-  assign installments_count = settings.installments_max | default: 3
+  assign free_shipping_cents = 20000
+  assign remaining_cents = free_shipping_cents | minus: cart.total_price
 -%}
 
 <div class="cart-drawer-backdrop" data-cart-backdrop></div>
@@ -55,8 +54,14 @@
       <span>SUBTOTAL:</span>
       <span data-cart-subtotal>{{ cart.total_price | default: 0 | money }}</span>
     </div>
-    <p class="cart-drawer__pix-hint">
-      No PIX ({{ pix_discount }}% OFF): <strong style="color: var(--color-accent-red);" data-cart-pix-total data-pix-discount="{{ pix_discount }}">{{ cart.total_price | default: 0 | times: pix_multiplier | divided_by: 100 | money }}</strong> ou em até {{ installments_count }}x sem juros.
+    <p class="cart-drawer__pix-hint" data-cart-shipping-hint>
+      {%- if cart.total_price >= free_shipping_cents -%}
+        <strong style="color: #22C55E;">Parabéns! Você ganhou FRETE GRÁTIS</strong> (acima de R$ 200,00).
+      {%- elsif cart.total_price > 0 -%}
+        Faltam <strong style="color: var(--color-accent-red);">{{ remaining_cents | money }}</strong> para ganhar <strong>FRETE GRÁTIS</strong>!
+      {%- else -%}
+        <strong>FRETE GRÁTIS</strong> em pedidos acima de R$ 200,00 • 1ª compra: cupom <strong>PRIMEIRA10</strong>.
+      {%- endif -%}
     </p>
     <a href="{{ routes.cart_url | default: '/cart' }}" class="btn btn--primary btn--full btn-checkout">
       {{ 'sections.cart.checkout' | t }}

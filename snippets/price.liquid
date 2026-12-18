@@ -1,33 +1,30 @@
 {%- comment -%}
   Snippet: price.liquid
-  Calcula automaticamente:
-  - Preço original (compare_at_price)
-  - Preço com 10% OFF no PIX
-  - Parcelamento em até 3x sem juros
-  Aceita objeto `product` (ou `variant`) da Shopify ou valores fallback `fallback_price` (em centavos)
+  Exibe:
+  - Preço comparativo (compare_at_price) quando em promoção
+  - Preço real do produto/variante
+  - Lembrete do cupom PRIMEIRA10 (10% OFF na primeira compra)
 {%- endcomment -%}
 {%- liquid
   assign target = product.selected_or_first_available_variant | default: product
   assign raw_price = target.price | default: fallback_price | default: 7990
   assign raw_compare = target.compare_at_price | default: fallback_compare | default: 0
-  assign pix_discount = settings.pix_discount_percentage | default: 10
-  assign pix_multiplier = 100 | minus: pix_discount
-  assign pix_price = raw_price | times: pix_multiplier | divided_by: 100
-  assign installments_count = settings.installments_max | default: 3
-  assign installment_value = raw_price | divided_by: installments_count
 -%}
 
-<div class="price-block" data-price-block data-pix-discount="{{ pix_discount }}" data-installments-max="{{ installments_count }}">
+<div class="price-block" data-price-block>
   <span class="price-block__compare" data-price-compare {% unless raw_compare > raw_price %}style="display:none;"{% endunless %}>
     De {{ raw_compare | money }}
   </span>
 
   <div class="price-block__main-row">
-    <span class="price-block__pix-price" data-price-pix>{{ pix_price | money }}</span>
-    <span class="price-block__pix-tag">{{ pix_discount }}% OFF NO PIX</span>
+    <span class="price-block__pix-price" data-price-raw>{{ raw_price | money }}</span>
+    {%- if raw_compare > raw_price -%}
+      {%- assign discount_pct = raw_compare | minus: raw_price | times: 100 | divided_by: raw_compare -%}
+      <span class="price-block__pix-tag" data-price-discount-badge>-{{ discount_pct }}%</span>
+    {%- endif -%}
   </div>
 
   <span class="price-block__installments">
-    ou <strong data-price-raw>{{ raw_price | money }}</strong> em até <strong data-price-installment>{{ installments_count }}x de {{ installment_value | money }}</strong> sem juros
+    10% OFF na 1ª compra com o cupom <strong>PRIMEIRA10</strong> no checkout
   </span>
 </div>

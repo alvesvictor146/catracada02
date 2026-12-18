@@ -11,6 +11,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initProductCarousel();
   initFeedbackCarousel();
   initProductPage();
+  initCouponCopy();
   initAjaxCart();
 });
 
@@ -228,12 +229,20 @@ function renderCartState(cart) {
 
   const itemsContainer = document.querySelector('[data-cart-items]');
   const subtotalEl = document.querySelector('[data-cart-subtotal]');
-  const pixTotalEl = document.querySelector('[data-cart-pix-total]');
-  const pixDiscount = Number(pixTotalEl?.getAttribute('data-pix-discount') || 10);
-  const pixMultiplier = (100 - pixDiscount) / 100;
+  const shippingHintEl = document.querySelector('[data-cart-shipping-hint]');
+  const freeShippingCents = 20000;
 
   if (subtotalEl) subtotalEl.textContent = formatMoneyBRL(cart.total_price);
-  if (pixTotalEl) pixTotalEl.textContent = formatMoneyBRL(Math.round(cart.total_price * pixMultiplier));
+  if (shippingHintEl) {
+    if (cart.total_price >= freeShippingCents) {
+      shippingHintEl.innerHTML = '<strong style="color: #22C55E;">Parabéns! Você ganhou FRETE GRÁTIS</strong> (acima de R$ 200,00).';
+    } else if (cart.total_price > 0) {
+      const remaining = freeShippingCents - cart.total_price;
+      shippingHintEl.innerHTML = `Faltam <strong style="color: var(--color-accent-red);">${formatMoneyBRL(remaining)}</strong> para ganhar <strong>FRETE GRÁTIS</strong>!`;
+    } else {
+      shippingHintEl.innerHTML = '<strong>FRETE GRÁTIS</strong> em pedidos acima de R$ 200,00 • 1ª compra: cupom <strong>PRIMEIRA10</strong>.';
+    }
+  }
 
   if (!itemsContainer) return;
 
@@ -349,24 +358,17 @@ function initProductPage() {
   }
 
   const priceBlock = root.querySelector('[data-price-block]');
-  const compareEl = root.querySelector('[data-price-compare]');
-  const pixEl = root.querySelector('[data-price-pix]');
-  const rawEl = root.querySelector('[data-price-raw]');
-  const instEl = root.querySelector('[data-price-installment]');
+  const compareEl = priceBlock?.querySelector('[data-price-compare]');
+  const rawEl = priceBlock?.querySelector('[data-price-raw]');
+  const discountBadgeEl = priceBlock?.querySelector('[data-price-discount-badge]');
   const form = root.querySelector('[data-ajax-cart-form]');
   const addBtn = root.querySelector('[data-add-to-cart-btn]');
   const addBtnText = root.querySelector('[data-add-to-cart-text]');
-
-  const pixDiscount = Number(priceBlock?.getAttribute('data-pix-discount') || 10);
-  const installmentsMax = Number(priceBlock?.getAttribute('data-installments-max') || 3);
 
   variantSelect.addEventListener('change', () => {
     const selectedId = Number(variantSelect.value);
     const variant = variants.find((v) => v.id === selectedId);
     if (!variant) return;
-
-    const pixCents = Math.round((variant.price * (100 - pixDiscount)) / 100);
-    const instCents = Math.round(variant.price / installmentsMax);
 
     if (compareEl) {
       if (variant.compare_at_price > variant.price) {
@@ -376,9 +378,16 @@ function initProductPage() {
         compareEl.style.display = 'none';
       }
     }
-    if (pixEl) pixEl.textContent = formatMoneyBRL(pixCents);
     if (rawEl) rawEl.textContent = formatMoneyBRL(variant.price);
-    if (instEl) instEl.textContent = `${installmentsMax}x de ${formatMoneyBRL(instCents)}`;
+    if (discountBadgeEl) {
+      if (variant.compare_at_price > variant.price) {
+        const pct = Math.round(((variant.compare_at_price - variant.price) * 100) / variant.compare_at_price);
+        discountBadgeEl.textContent = `-${pct}%`;
+        discountBadgeEl.style.display = '';
+      } else {
+        discountBadgeEl.style.display = 'none';
+      }
+    }
     if (form) form.setAttribute('data-product-price', String(variant.price));
 
     if (addBtn && addBtnText) {
@@ -390,5 +399,29 @@ function initProductPage() {
       mainImage.src = variant.featured_media_src;
       if (variant.featured_media_id) setActiveThumb(variant.featured_media_id);
     }
+  });
+}
+
+/* Botão de Copiar Cupom (PRIMEIRA10) */
+function initCouponCopy() {
+  document.querySelectorAll('[data-copy-coupon]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const code = btn.getAttribute('data-copy-coupon') || 'PRIMEIRA10';
+      const original = btn.textContent;
+      try {
+        await navigator.clipboard.writeText(code);
+      } catch (e) {
+        const input = document.createElement('input');
+        input.value = code;
+        document.body.appendChild(input);
+        input.select();
+        document.execCommand('copy');
+        document.body.removeChild(input);
+      }
+      btn.textContent = 'CUPOM COPIADO!';
+      setTimeout(() => {
+        btn.textContent = original;
+      }, 2200);
+    });
   });
 }

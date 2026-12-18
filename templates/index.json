@@ -3,12 +3,25 @@
     "hero_banner": {
       "type": "hero-banner",
       "settings": {
+        "eyebrow": "LINHA OFICIAL CATRACADA & NATURAL ZONE",
+        "subtitle": "Fórmulas concentradas de alta performance para energia, vigor físico, foco e resultados reais. Frete Grátis acima de R$ 200,00 e 10% OFF na 1ª compra com o cupom PRIMEIRA10.",
+        "cta_primary_text": "COMPRAR PRODUTOS AGORA",
         "video_url": "Produto_em_destaque_com_tempestade_3a642322_1080p.mp4"
       }
     },
     "featured_collection": {
       "type": "featured-collection",
       "settings": {}
+    },
+    "promotional_banner": {
+      "type": "promotional-banner",
+      "settings": {
+        "tag": "CUPOM PRIMEIRA COMPRA • 10% OFF",
+        "heading": "GANHE 10% OFF NA SUA PRIMEIRA COMPRA",
+        "subtitle": "Aplique o cupom no checkout para garantir 10% de desconto. Acima de R$ 200,00 você também ganha Frete Grátis!",
+        "coupon_code": "PRIMEIRA10",
+        "btn_text": "COPIAR CUPOM"
+      }
     },
     "testimonials": {
       "type": "testimonials",
@@ -30,6 +43,7 @@
   "order": [
     "hero_banner",
     "featured_collection",
+    "promotional_banner",
     "testimonials",
     "diferenciais",
     "category_grid",

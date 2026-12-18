@@ -1,41 +1,73 @@
-<section class="promotional-banner container" style="padding: 2rem 1.25rem;">
-  <div style="background: linear-gradient(135deg, #13203B 0%, #580D16 100%); border: 1px solid var(--color-accent-red); border-radius: var(--radius-md); padding: 2rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1.5rem;">
-    <div>
-      <span class="section-eyebrow">{{ section.settings.tag | default: 'OFERTA ESPECIAL' }}</span>
-      <h2 class="section-title" style="font-size: 1.65rem;">{{ section.settings.heading | default: 'COMBOS CATRACADA COM 10% OFF NO PIX' }}</h2>
+<section class="promotional-banner container" style="padding: 2rem 1.25rem;" aria-label="Cupom de Primeira Compra">
+  <div style="background: linear-gradient(135deg, #0D172A 0%, #580D16 100%); border: 2px solid var(--color-accent-red); border-radius: var(--radius-md); padding: 2rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1.5rem; box-shadow: 0 16px 36px rgba(0,0,0,0.45);">
+    <div style="max-width: 600px;">
+      <span class="section-eyebrow" style="margin-bottom: 0.5rem;">
+        {% render 'icon', icon: 'bolt' %}
+        {{ section.settings.tag | default: 'CUPOM PRIMEIRA COMPRA • 10% OFF' }}
+      </span>
+      <h2 class="section-title" style="font-size: clamp(1.4rem, 2.5vw, 1.95rem); margin-bottom: 0.5rem;">
+        {{ section.settings.heading | default: 'GANHE 10% OFF NA SUA PRIMEIRA COMPRA' }}
+      </h2>
+      <p style="color: var(--color-text-secondary); font-size: 0.95rem; margin: 0;">
+        {{ section.settings.subtitle | default: 'Aplique o cupom no checkout para garantir 10% de desconto. Acima de R$ 200,00 você também ganha Frete Grátis!' }}
+      </p>
     </div>
-    <a href="{{ section.settings.link | default: '/collections/combos' }}" class="btn btn--primary">
-      {{ section.settings.btn_text | default: 'APROVEITAR COMBOS' }}
-    </a>
+
+    <div style="display: flex; align-items: center; gap: 0.85rem; flex-wrap: wrap;">
+      <div style="background: rgba(6, 11, 22, 0.85); border: 1.5px dashed var(--color-accent-red); border-radius: var(--radius-sm); padding: 0.75rem 1.25rem; text-align: center;">
+        <span style="display: block; font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--color-text-secondary);">CÓDIGO DO CUPOM</span>
+        <strong style="font-family: var(--font-heading); font-size: 1.25rem; letter-spacing: 0.08em; color: #FFFFFF;">{{ section.settings.coupon_code | default: 'PRIMEIRA10' }}</strong>
+      </div>
+
+      <button
+        type="button"
+        class="btn btn--primary"
+        data-copy-coupon="{{ section.settings.coupon_code | default: 'PRIMEIRA10' | escape }}"
+      >
+        {{ section.settings.btn_text | default: 'COPIAR CUPOM' }}
+      </button>
+    </div>
   </div>
 </section>
 
 {% schema %}
 {
-  "name": "Banner Promocional",
+  "name": "Banner Cupom 1ª Compra",
   "settings": [
     {
       "type": "text",
       "id": "tag",
       "label": "Selo",
-      "default": "OFERTA ESPECIAL"
+      "default": "CUPOM PRIMEIRA COMPRA • 10% OFF"
     },
     {
       "type": "text",
       "id": "heading",
       "label": "Título",
-      "default": "COMBOS CATRACADA COM 10% OFF NO PIX"
+      "default": "GANHE 10% OFF NA SUA PRIMEIRA COMPRA"
     },
     {
-      "type": "url",
-      "id": "link",
-      "label": "Link do Botão"
+      "type": "text",
+      "id": "subtitle",
+      "label": "Subtítulo",
+      "default": "Aplique o cupom no checkout para garantir 10% de desconto. Acima de R$ 200,00 você também ganha Frete Grátis!"
+    },
+    {
+      "type": "text",
+      "id": "coupon_code",
+      "label": "Código do Cupom",
+      "default": "PRIMEIRA10"
     },
     {
       "type": "text",
       "id": "btn_text",
       "label": "Texto do Botão",
-      "default": "APROVEITAR COMBOS"
+      "default": "COPIAR CUPOM"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Banner Cupom 1ª Compra"
     }
   ]
 }

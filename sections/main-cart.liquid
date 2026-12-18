@@ -1,7 +1,6 @@
 {%- liquid
-  assign pix_discount = settings.pix_discount_percentage | default: 10
-  assign pix_multiplier = 100 | minus: pix_discount
-  assign installments_count = settings.installments_max | default: 3
+  assign free_shipping_cents = 20000
+  assign remaining_cents = free_shipping_cents | minus: cart.total_price
 -%}
 
 <section class="main-cart-section container" style="padding: 3rem 1.25rem 4rem;">
@@ -58,7 +57,12 @@
           <span>{{ cart.total_price | money }}</span>
         </div>
         <p class="cart-drawer__pix-hint">
-          No PIX ({{ pix_discount }}% OFF): <strong style="color:var(--color-accent-red);">{{ cart.total_price | times: pix_multiplier | divided_by: 100 | money }}</strong> ou em até {{ installments_count }}x sem juros.
+          {%- if cart.total_price >= free_shipping_cents -%}
+            <strong style="color:#22C55E;">Parabéns! Você ganhou FRETE GRÁTIS</strong> neste pedido.
+          {%- else -%}
+            Faltam <strong style="color:var(--color-accent-red);">{{ remaining_cents | money }}</strong> para <strong>FRETE GRÁTIS</strong> (acima de R$ 200,00).
+          {%- endif -%}
+          <br>1ª compra? Use o cupom <strong>PRIMEIRA10</strong> no checkout (10% OFF).
         </p>
         <button type="submit" name="checkout" class="btn btn--primary btn--full btn-checkout">
           FINALIZAR COMPRA NO CHECKOUT OFICIAL

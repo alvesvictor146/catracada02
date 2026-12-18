@@ -2,12 +2,12 @@
   <div class="container announcement-bar__inner">
     <span class="announcement-bar__item">
       {% render 'icon', icon: 'bolt' %}
-      {{ section.settings.text_1 | default: '10% OFF NO PIX' }}
+      {{ section.settings.text_1 | default: '10% OFF NA 1ª COMPRA • CUPOM: PRIMEIRA10' }}
     </span>
     <span class="announcement-bar__sep" aria-hidden="true">|</span>
     <span class="announcement-bar__item">
-      {% render 'icon', icon: 'credit-card' %}
-      {{ section.settings.text_2 | default: 'PARCELAS EM ATÉ 3X SEM JUROS' }}
+      {% render 'icon', icon: 'truck' %}
+      {{ section.settings.text_2 | default: 'FRETE GRÁTIS ACIMA DE R$ 200,00' }}
     </span>
     <span class="announcement-bar__sep" aria-hidden="true">|</span>
     <span class="announcement-bar__item">
@@ -30,13 +30,13 @@
       "type": "text",
       "id": "text_1",
       "label": "Destaque 1",
-      "default": "10% OFF NO PIX"
+      "default": "10% OFF NA 1ª COMPRA • CUPOM: PRIMEIRA10"
     },
     {
       "type": "text",
       "id": "text_2",
       "label": "Destaque 2",
-      "default": "PARCELAS EM ATÉ 3X SEM JUROS"
+      "default": "FRETE GRÁTIS ACIMA DE R$ 200,00"
     },
     {
       "type": "text",
