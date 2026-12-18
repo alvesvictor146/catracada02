@@ -42,6 +42,22 @@
   color: rgba(255, 255, 255, 0.4);
 }
 
+@media (min-width: 981px) {
+  .announcement-bar {
+    font-size: clamp(0.66rem, 0.78vw, 0.74rem);
+    letter-spacing: 0.03em;
+  }
+
+  .announcement-bar__inner {
+    flex-wrap: nowrap;
+    gap: clamp(0.5rem, 0.9vw, 0.9rem);
+  }
+
+  .announcement-bar__item {
+    white-space: nowrap;
+  }
+}
+
 /* 2. Header & Menu Principal */
 .site-header {
   position: sticky;
